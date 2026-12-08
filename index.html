@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -6,33 +6,224 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DS ดีลชัวร์</title>
 <style>
+* { box-sizing: border-box; }
 body {
   font-family: sans-serif;
   background: #f5f7fa;
-  text-align: center;
-  padding: 30px;
   color: #172554;
+  margin: 0;
+  padding: 20px;
+}
+main {
+  max-width: 480px;
+  margin: auto;
 }
 h1 { color: #2563eb; }
+.center { text-align: center; }
+.panel {
+  background: white;
+  padding: 24px;
+  border-radius: 18px;
+  margin-top: 20px;
+}
 button {
   background: #2563eb;
   color: white;
   border: none;
   border-radius: 12px;
-  padding: 18px;
+  padding: 16px;
   width: 100%;
-  max-width: 400px;
-  font-size: 20px;
+  font-size: 18px;
+  margin-top: 16px;
+  cursor: pointer;
+}
+.secondary {
+  background: #e2e8f0;
+  color: #172554;
+}
+label {
+  display: block;
+  margin-top: 16px;
+  font-weight: bold;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  margin-top: 6px;
+  font-size: 16px;
+  font-family: inherit;
+}
+[hidden] { display: none !important; }
+small { color: #64748b; }
+#summary {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 </style>
 </head>
 <body>
+<main>
+
+<header class="center">
 <h1>DS ดีลชัวร์</h1>
+<small>ระบบทดลอง — ไม่รับเงินจริง</small>
+</header>
+
+<section id="home" class="panel center">
 <h2>ซื้อขายให้ชัวร์</h2>
 <h2>ต้องมีตัวกลางถือเงิน</h2>
-<p>ก่อนโอนให้คนที่ไม่รู้จัก นึกถึงดีลชัวร์</p>
-<button onclick="alert('เริ่มสร้างดีล')">
+<p>ก่อนโอนให้คนที่ไม่รู้จัก<br>นึกถึงดีลชัวร์</p>
+<button onclick="showPage('create')">
 เริ่มสร้างดีล
 </button>
+</section>
+
+<section id="create" class="panel" hidden>
+<h2>สร้างดีลใหม่</h2>
+<p>สำหรับผู้ซื้อ</p>
+
+<form id="dealForm">
+
+<label for="type">ประเภทสินค้า</label>
+<select id="type">
+<option>สินค้าปกติ</option>
+<option>สินค้าสั่งทำ</option>
+</select>
+
+<label for="code">รหัสสินค้า</label>
+<input id="code" placeholder="เช่น A1" required>
+
+<label for="item">ชื่อสินค้า</label>
+<input id="item" placeholder="ระบุชื่อสินค้า" required>
+
+<label for="price">ราคาสินค้า (บาท)</label>
+<input id="price" type="number" min="1" step="0.01" required>
+
+<label for="shipping">ค่าจัดส่ง (บาท)</label>
+<input id="shipping" type="number" min="0" step="0.01" value="0" required>
+
+<label for="link">ลิงก์สินค้า (ถ้ามี)</label>
+<input id="link" type="url" placeholder="https://">
+
+<label for="photos">รูปสินค้า อย่างน้อย 5 รูป</label>
+<input id="photos" type="file" accept="image/*" multiple required>
+
+<label for="detail">รายละเอียดเพิ่มเติม</label>
+<textarea id="detail" rows="3"
+placeholder="ตำหนิ สภาพสินค้า อุปกรณ์ หรือข้อตกลงเพิ่มเติม"></textarea>
+
+<h3>ข้อมูลผู้ขาย</h3>
+
+<label for="seller">ชื่อผู้ขาย</label>
+<input id="seller" required>
+
+<label for="sellerPhone">เบอร์โทรผู้ขาย</label>
+<input id="sellerPhone" type="tel" required>
+
+<h3>ข้อมูลผู้ซื้อ</h3>
+
+<label for="buyer">ชื่อผู้ซื้อ</label>
+<input id="buyer" required>
+
+<label for="buyerPhone">เบอร์โทรผู้ซื้อ</label>
+<input id="buyerPhone" type="tel" required>
+
+<label for="address">ที่อยู่จัดส่ง</label>
+<textarea id="address" rows="3" required></textarea>
+
+<p><small>กรุณาใช้ข้อมูลสมมติในการทดสอบ</small></p>
+
+<button type="submit">ตรวจสอบรายการ</button>
+<button type="button" class="secondary"
+onclick="showPage('home')">ย้อนกลับ</button>
+
+</form>
+</section>
+
+<section id="review" class="panel" hidden>
+<h2>ตรวจสอบรายการ</h2>
+<div id="summary"></div>
+<button onclick="showPage('success')">
+ยืนยันสร้างดีลทดลอง
+</button>
+<button class="secondary"
+onclick="showPage('create')">แก้ไขข้อมูล</button>
+</section>
+
+<section id="success" class="panel center" hidden>
+<h2>สร้างดีลทดลองสำเร็จ</h2>
+<p>รหัสรายการ</p>
+<h2 id="dealId"></h2>
+<p>ยังไม่มีการรับเงินหรือส่งข้อมูลให้ผู้ขาย</p>
+<button onclick="newDeal()">สร้างดีลใหม่</button>
+<button class="secondary"
+onclick="showPage('home')">กลับหน้าแรก</button>
+</section>
+
+</main>
+
+<script>
+function showPage(page) {
+  ['home','create','review','success'].forEach(id => {
+    document.getElementById(id).hidden = id !== page;
+  });
+  window.scrollTo(0,0);
+}
+
+function value(id) {
+  return document.getElementById(id).value;
+}
+
+function money(amount) {
+  return amount.toLocaleString('th-TH', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }) + ' บาท';
+}
+
+document.getElementById('dealForm')
+.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const photos = document.getElementById('photos').files;
+
+  if (photos.length < 5) {
+    alert('กรุณาเลือกรูปสินค้าอย่างน้อย 5 รูป');
+    return;
+  }
+
+  const price = Number(value('price'));
+  const shipping = Number(value('shipping'));
+
+  document.getElementById('summary').textContent =
+    'ประเภท: ' + value('type') + '\n' +
+    'รหัสสินค้า: ' + value('code') + '\n' +
+    'สินค้า: ' + value('item') + '\n' +
+    'ราคา: ' + money(price) + '\n' +
+    'ค่าจัดส่ง: ' + money(shipping) + '\n' +
+    'ยอดรวม: ' + money(price + shipping) + '\n' +
+    'รูปสินค้า: ' + photos.length + ' รูป\n' +
+    'ลิงก์: ' + (value('link') || '-') + '\n' +
+    'รายละเอียด: ' + (value('detail') || '-') + '\n\n' +
+    'ผู้ขาย: ' + value('seller') + '\n' +
+    'โทร: ' + value('sellerPhone') + '\n\n' +
+    'ผู้ซื้อ: ' + value('buyer') + '\n' +
+    'โทร: ' + value('buyerPhone') + '\n' +
+    'ที่อยู่: ' + value('address');
+
+  document.getElementById('dealId').textContent =
+    'DS-' + Date.now().toString().slice(-10);
+
+  showPage('review');
+});
+
+function newDeal() {
+  document.getElementById('dealForm').reset();
+  showPage('create');
+}
+</script>
 </body>
 </html>
