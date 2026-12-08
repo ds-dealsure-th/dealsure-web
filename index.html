@@ -31,7 +31,6 @@ footer{text-align:center;font-size:12px}
 </style>
 </head>
 <body>
-
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <symbol id="bi" viewBox="0 0 100 100">
@@ -77,7 +76,6 @@ footer{text-align:center;font-size:12px}
 </h3>
 
 <form id="dealForm">
-
 <label for="type">ประเภทสินค้า</label>
 <select id="type">
 <option>สินค้าปกติ</option>
@@ -130,12 +128,9 @@ footer{text-align:center;font-size:12px}
 <input id="sellerAccount" inputmode="numeric" pattern="[0-9]{6,20}" maxlength="20" required>
 
 <label for="sellerAccountName">ชื่อเจ้าของบัญชี</label>
-<input id="sellerAccountName" required>
+<input id="sellerAccountName" placeholder="ไม่บังคับ">
 
-<p><small>
-ผู้ขายต้องยืนยันบัญชีรับเงินอีกครั้ง
-(ยังไม่เปิดใช้งานจริง)
-</small></p>
+<p><small>ผู้ขายต้องยืนยันบัญชีรับเงินอีกครั้ง (ยังไม่เปิดใช้งานจริง)</small></p>
 
 <h3 class="buyer">
 <svg><use href="#bi"/></svg>
@@ -153,13 +148,9 @@ footer{text-align:center;font-size:12px}
 <label for="postal">รหัสไปรษณีย์</label>
 <input id="postal" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required disabled>
 
-<p id="postalStatus" role="status">
-กำลังโหลดข้อมูลที่อยู่...
-</p>
+<p id="postalStatus" role="status">กำลังโหลดข้อมูลที่อยู่...</p>
 
-<button id="retry" type="button" onclick="loadAddresses()" hidden>
-โหลดอีกครั้ง
-</button>
+<button id="retry" type="button" onclick="loadAddresses()" hidden>โหลดอีกครั้ง</button>
 
 <label for="province">จังหวัด</label>
 <select id="province" required disabled></select>
@@ -173,14 +164,9 @@ footer{text-align:center;font-size:12px}
 <label for="address">บ้านเลขที่ หมู่ ซอย ถนน</label>
 <textarea id="address" required></textarea>
 
-<button id="reviewButton" disabled>
-ตรวจสอบรายการ
-</button>
+<button id="reviewButton" disabled>ตรวจสอบรายการ</button>
 
-<button type="button" class="secondary" onclick="show('home')">
-ย้อนกลับ
-</button>
-
+<button type="button" class="secondary" onclick="show('home')">ย้อนกลับ</button>
 </form>
 </section>
 
@@ -190,23 +176,114 @@ footer{text-align:center;font-size:12px}
 ผู้ซื้อตรวจสอบรายการ
 </h3>
 <div id="summary"></div>
-<button onclick="show('success')">
-ยืนยันสร้างดีลทดลอง
-</button>
-<button class="secondary" onclick="show('create')">
-แก้ไขข้อมูล
-</button>
+<button onclick="beginPayment()">ยืนยันสร้างดีลทดลอง</button>
+<button class="secondary" onclick="show('create')">แก้ไขข้อมูล</button>
 </section>
 
 <section id="success" hidden>
-<h2>สร้างดีลทดลองสำเร็จ</h2>
-<p>รหัสรายการ</p>
-<h2 id="dealId"></h2>
-<p>ยังไม่มีการรับเงินหรือส่งข้อมูลให้ผู้ขาย</p>
+<h2>ชำระเงินจำลอง</h2>
+<p>รหัสดีล <strong id="dealId"></strong></p>
+<p id="payTotal"></p>
+<p>ไม่มีการโอนเงินจริง</p>
+<button onclick="advance('share')">ยืนยันชำระเงินจำลอง</button>
+<button class="secondary" onclick="show('review')">ย้อนกลับ</button>
+</section>
+
+<section id="share" hidden>
+<h2>เงินรอจ่าย (จำลอง)</h2>
+<p>ส่งลิงก์ให้ผู้ขาย</p>
+<textarea id="shareLink" readonly rows="3"></textarea>
+<button onclick="copyDeal()">คัดลอกลิงก์</button>
+<p id="copyStatus"></p>
+<small>ลิงก์ทดลองเปิดได้ในเบราว์เซอร์เดิมเท่านั้น</small>
+<button onclick="show('sellerConfirm')">ทดลองเป็นผู้ขาย</button>
+</section>
+
+<section id="sellerConfirm" hidden>
+<h3 class="seller">
+<svg><use href="#si"/></svg>
+ผู้ขายยืนยันดีล
+</h3>
+<p id="sellerSummary" style="white-space:pre-wrap"></p>
+<form id="confirmForm">
+<label>ชื่อเจ้าของบัญชี
+<input id="confirmedName" required>
+</label>
+<label>
+<input style="width:auto" type="checkbox" required>
+ยืนยันสินค้า ราคา และบัญชีรับเงิน
+</label>
+<button>ยืนยันดีล</button>
+</form>
+<button class="secondary" onclick="advance('cancelled')">ปฏิเสธดีล / จำลองคืนเงิน</button>
+</section>
+
+<section id="shippingPage" hidden>
+<h3 class="seller">ผู้ขายแจ้งจัดส่ง</h3>
+<p id="productionNote"></p>
+<form id="shipForm">
+<label>บริษัทขนส่ง
+<select id="carrier" required>
+<option value="">เลือกขนส่ง</option>
+<option>Kerry / KEX</option>
+<option>Flash Express</option>
+<option>J&amp;T Express</option>
+<option>ไปรษณีย์ไทย</option>
+<option>อื่น ๆ</option>
+</select>
+</label>
+<label>เลขพัสดุ
+<input id="tracking" required>
+</label>
+<button>ยืนยันจัดส่ง</button>
+</form>
+</section>
+
+<section id="receipt" hidden>
+<h3 class="buyer">ผู้ซื้อติดตามสินค้า</h3>
+<p id="trackingInfo"></p>
+<a id="carrierLink" target="_blank" rel="noopener">เปิดเว็บไซต์ขนส่ง</a>
+<button onclick="receive()">ได้รับสินค้าแล้ว</button>
+<button class="secondary" onclick="openDispute()">แจ้งปัญหา</button>
+</section>
+
+<section id="hold" hidden>
+<h2>พักเงิน 7 วัน</h2>
+<p id="holdUntil"></p>
+<p>เงินยังไม่ถูกจ่ายให้ผู้ขาย</p>
+<button class="secondary" onclick="openDispute()">แจ้งปัญหา / ระงับเงิน</button>
+<button onclick="advance('payout')">จำลองเวลาผ่าน 7 วัน</button>
+</section>
+
+<section id="dispute" hidden>
+<h2>แจ้งข้อพิพาท</h2>
+<form id="disputeForm">
+<label>รายละเอียดปัญหา
+<textarea id="reason" required></textarea>
+</label>
+<button>ส่งเรื่องและระงับเงินจำลอง</button>
+</form>
+</section>
+
+<section id="frozen" hidden>
+<h2>ระงับเงินแล้ว (จำลอง)</h2>
+<p id="reasonView"></p>
+<p>รอผู้ดูแลตรวจสอบหลักฐาน</p>
+<button onclick="advance('cancelled')">จำลองผล: คืนเงินผู้ซื้อ</button>
+<button onclick="advance('payout')">จำลองผล: จ่ายเงินผู้ขาย</button>
+</section>
+
+<section id="payout" hidden>
+<h2>ปิดดีลสำเร็จ</h2>
+<p id="payoutInfo"></p>
+<p>จ่ายเงินจำลองเท่านั้น</p>
 <button onclick="newDeal()">สร้างดีลใหม่</button>
-<button class="secondary" onclick="show('home')">
-กลับหน้าแรก
-</button>
+</section>
+
+<section id="cancelled" hidden>
+<h2>ยกเลิกดีล</h2>
+<p>จำลองคืนเงินผู้ซื้อ ไม่มีการโอนเงินจริง</p>
+<button onclick="newDeal()">สร้างดีลใหม่</button>
 </section>
 
 <footer>
@@ -391,8 +468,6 @@ postal.value.length<5?
 areas.length?
 'พบข้อมูลพื้นที่ กรุณาเลือกที่อยู่':
 'ไม่พบรหัสไปรษณีย์';
-
-updateButton();
 }
 
 postal.oninput=updatePostal;
@@ -401,7 +476,12 @@ district.onchange=updateSub;
 subdistrict.onchange=updateButton;
 
 function show(p){
-for(const id of ['home','create','review','success']){
+for(const id of [
+'home','create','review','success',
+'share','sellerConfirm','shippingPage',
+'receipt','hold','dispute','frozen',
+'payout','cancelled'
+]){
 el(id).hidden=id!==p;
 }
 window.scrollTo(0,0);
@@ -460,12 +540,153 @@ el('dealId').textContent=
 show('review');
 };
 
+let deal=null;
+
 function newDeal(){
+localStorage.removeItem('ds-demo');
+deal=null;
+history.replaceState(null,'',location.pathname);
 el('dealForm').reset();
 updateBank();
 updatePostal();
 show('create');
 }
+
+function beginPayment(){
+deal={
+id:el('dealId').textContent,
+item:v('item'),
+type:v('type'),
+total:+v('price') + +v('shipping'),
+bank:v('sellerBank')==='ธนาคารอื่น ๆ'?v('otherBank'):v('sellerBank'),
+account:v('sellerAccount'),
+owner:v('sellerAccountName'),
+stage:'success'
+};
+advance('success');
+}
+
+function advance(stage){
+if(!deal)return;
+deal.stage=stage;
+localStorage.setItem('ds-demo',JSON.stringify(deal));
+renderDeal();
+show(stage);
+}
+
+function renderDeal(){
+if(!deal)return;
+
+el('dealId').textContent=deal.id;
+
+el('payTotal').textContent=
+'ยอดชำระ '+money(deal.total);
+
+el('shareLink').value=
+location.origin+location.pathname+
+'?deal='+encodeURIComponent(deal.id);
+
+el('sellerSummary').textContent=[
+deal.id,
+deal.item,
+deal.type,
+money(deal.total),
+deal.bank,
+deal.account
+].join('\n');
+
+el('confirmedName').value=deal.owner||'';
+
+el('productionNote').textContent=
+deal.type==='สินค้าสั่งทำ'?
+'ระยะผลิตตามข้อตกลง 15–30 วัน (ตัวอย่าง)':
+'จัดส่งตามข้อตกลง';
+
+el('trackingInfo').textContent=
+(deal.carrier||'')+' '+(deal.tracking||'');
+
+const urls={
+'Kerry / KEX':'https://th.kex-express.com/',
+'Flash Express':'https://www.flashexpress.co.th/',
+'J&T Express':'https://www.jtexpress.co.th/',
+'ไปรษณีย์ไทย':'https://track.thailandpost.co.th/'
+};
+
+el('carrierLink').hidden=!urls[deal.carrier];
+el('carrierLink').href=urls[deal.carrier]||'#';
+
+el('holdUntil').textContent=
+deal.until?
+'ครบกำหนด '+new Date(deal.until).toLocaleString('th-TH'):
+'';
+
+el('reasonView').textContent=deal.reason||'';
+
+el('payoutInfo').textContent=
+money(deal.total)+' ไปยัง '+deal.bank+
+' บัญชีลงท้าย '+deal.account.slice(-4);
+}
+
+async function copyDeal(){
+try{
+await navigator.clipboard.writeText(v('shareLink'));
+el('copyStatus').textContent='คัดลอกแล้ว';
+}catch(e){
+el('shareLink').select();
+el('copyStatus').textContent=
+'กรุณาคัดลอกข้อความที่เลือก';
+}
+}
+
+el('confirmForm').onsubmit=e=>{
+e.preventDefault();
+deal.owner=v('confirmedName');
+advance('shippingPage');
+};
+
+el('shipForm').onsubmit=e=>{
+e.preventDefault();
+deal.carrier=v('carrier');
+deal.tracking=v('tracking');
+advance('receipt');
+};
+
+function receive(){
+deal.until=Date.now()+7*86400000;
+advance('hold');
+}
+
+function openDispute(){
+advance('dispute');
+}
+
+el('disputeForm').onsubmit=e=>{
+e.preventDefault();
+deal.reason=v('reason');
+advance('frozen');
+};
+
+try{
+const saved=JSON.parse(
+localStorage.getItem('ds-demo')||'null'
+);
+
+const requested=new URLSearchParams(
+location.search
+).get('deal');
+
+if(saved&&(!requested||requested===saved.id)){
+deal=saved;
+renderDeal();
+show(
+requested&&saved.stage==='share'?
+'sellerConfirm':
+saved.stage
+);
+}else if(requested){
+alert('ไม่พบดีลในเบราว์เซอร์นี้ ลิงก์ยังไม่รองรับการแชร์ข้ามเครื่อง');
+}
+}catch(e){}
 
 loadAddresses();
 </script>
