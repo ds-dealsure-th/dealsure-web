@@ -1,1 +1,38 @@
-
+ 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS ดีลชัวร์</title>
+<style>
+body {
+  font-family: sans-serif;
+  background: #f5f7fa;
+  text-align: center;
+  padding: 30px;
+  color: #172554;
+}
+h1 { color: #2563eb; }
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 18px;
+  width: 100%;
+  max-width: 400px;
+  font-size: 20px;
+}
+</style>
+</head>
+<body>
+<h1>DS ดีลชัวร์</h1>
+<h2>ซื้อขายให้ชัวร์</h2>
+<h2>ต้องมีตัวกลางถือเงิน</h2>
+<p>ก่อนโอนให้คนที่ไม่รู้จัก นึกถึงดีลชัวร์</p>
+<button onclick="alert('เริ่มสร้างดีล')">
+เริ่มสร้างดีล
+</button>
+</body>
+</html>
