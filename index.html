@@ -2,193 +2,79 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DS ดีลชัวร์</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  font-family: sans-serif;
-  background: #f5f7fa;
-  color: #172554;
-  margin: 0;
-  padding: 20px;
-}
-main { max-width: 480px; margin: auto; }
-h1 { color: #2563eb; }
-.center { text-align: center; }
-.panel {
-  background: white;
-  padding: 24px;
-  border-radius: 18px;
-  margin-top: 20px;
-}
-button {
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 16px;
-  width: 100%;
-  font-size: 18px;
-  margin-top: 16px;
-  cursor: pointer;
-}
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-.secondary {
-  background: #e2e8f0;
-  color: #172554;
-}
-label {
-  display: block;
-  margin-top: 16px;
-  font-weight: bold;
-}
-input, select, textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  margin-top: 6px;
-  font-size: 16px;
-  font-family: inherit;
-}
-[hidden] { display: none !important; }
-small { color: #64748b; }
-#summary {
-  white-space: pre-wrap;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-}
-.roles {
-  display: flex;
-  gap: 12px;
-  margin: 20px 0;
-}
-.role {
-  flex: 1;
-  padding: 15px;
-  border-radius: 14px;
-  text-align: center;
-  font-weight: bold;
-}
-.buyer {
-  background: #eff6ff;
-  color: #2563eb;
-}
-.seller {
-  background: #ecfdf5;
-  color: #15803d;
-}
-.role svg {
-  display: block;
-  width: 80px;
-  height: 80px;
-  margin: auto auto 8px;
-}
-.role-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-radius: 12px;
-  padding: 12px;
-  margin-top: 24px;
-}
-.role-heading svg {
-  width: 56px;
-  height: 56px;
-  flex-shrink: 0;
-}
-#postalStatus {
-  font-size: 13px;
-  margin-top: 8px;
-}
-footer {
-  text-align: center;
-  margin-top: 24px;
-  font-size: 11px;
-  color: #64748b;
-}
+*{box-sizing:border-box}
+body{font:16px sans-serif;background:#f5f7fa;color:#172554;padding:20px;margin:0}
+main{max-width:480px;margin:auto}
+section{background:white;padding:24px;border-radius:18px;margin:20px 0}
+header,#home,#success{text-align:center}
+h1{color:#2563eb}
+label{display:block;font-weight:bold;margin-top:16px}
+input,select,textarea,button{width:100%;padding:13px;margin-top:6px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+button{background:#2563eb;color:white;border:0;margin-top:16px;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#e2e8f0;color:#172554}
+.roles{display:flex;gap:12px}
+.role{flex:1;text-align:center;padding:12px;border-radius:12px}
+.buyer{background:#eff6ff;color:#2563eb}
+.seller{background:#ecfdf5;color:#15803d}
+svg{width:70px;height:70px;display:block;margin:auto}
+h3 svg{width:48px;height:48px;display:inline-block;vertical-align:middle;margin-right:10px}
+h3{padding:12px;border-radius:12px}
+small,footer{color:#64748b}
+footer{text-align:center;font-size:12px}
+#summary{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 
-<svg xmlns="http://www.w3.org/2000/svg"
-width="0" height="0"
-style="position:absolute">
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
 <defs>
-
-<symbol id="buyerIcon" viewBox="0 0 100 100">
-<g fill="none" stroke="currentColor"
-stroke-width="5" stroke-linecap="round"
-stroke-linejoin="round">
+<symbol id="bi" viewBox="0 0 100 100">
+<g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="37" cy="19" r="11"/>
-<path d="M18 82V48Q18 36 31 36H43Q54 36 57 48"/>
-<path d="M32 55L47 64L61 56"/>
-<path d="M23 82H48V68"/>
-<path d="M49 57H91L84 83H56Z"/>
-<path d="M58 57L66 43M82 57L74 43"/>
-<path d="M63 64L66 76M77 64L74 76"/>
+<path d="M18 82V48Q18 36 31 36H43Q54 36 57 48 M32 55L47 64L61 56 M23 82H48V68 M49 57H91L84 83H56Z M58 57L66 43M82 57L74 43 M63 64L66 76M77 64L74 76"/>
 </g>
 </symbol>
-
-<symbol id="sellerIcon" viewBox="0 0 100 100">
-<g fill="none" stroke="currentColor"
-stroke-width="5" stroke-linecap="round"
-stroke-linejoin="round">
+<symbol id="si" viewBox="0 0 100 100">
+<g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="36" cy="19" r="11"/>
-<path d="M17 82V48Q17 36 30 36H43Q55 36 57 48"/>
-<path d="M30 54L44 70L58 67"/>
-<path d="M23 82H44"/>
-<path d="M49 48L71 37L93 48V76L71 88L49 76Z"/>
-<path d="M49 48L71 60L93 48M71 60V88"/>
-<path d="M60 43L82 54"/>
+<path d="M17 82V48Q17 36 30 36H43Q55 36 57 48 M30 54L44 70L58 67 M23 82H44 M49 48L71 37L93 48V76L71 88L49 76Z M49 48L71 60L93 48M71 60V88 M60 43L82 54"/>
 </g>
 </symbol>
-
 </defs>
 </svg>
 
 <main>
-<header class="center">
+<header>
 <h1>DS ดีลชัวร์</h1>
-<small>ระบบทดลอง — ไม่รับเงินจริง</small>
+<small>ระบบทดลอง — ไม่รับเงินจริง กรุณาใช้ข้อมูลสมมติ</small>
 </header>
 
-<section id="home" class="panel center">
+<section id="home">
 <h2>ซื้อขายให้ชัวร์</h2>
 <h2>ต้องมีตัวกลางถือเงิน</h2>
-<p>ก่อนโอนให้คนที่ไม่รู้จัก<br>
-นึกถึงดีลชัวร์</p>
-
+<p>ก่อนโอนให้คนที่ไม่รู้จัก<br>นึกถึงดีลชัวร์</p>
 <div class="roles">
 <div class="role buyer">
-<svg><use href="#buyerIcon"/></svg>
-ผู้ซื้อ
+<svg><use href="#bi"/></svg>ผู้ซื้อ
 </div>
 <div class="role seller">
-<svg><use href="#sellerIcon"/></svg>
-ผู้ขาย
+<svg><use href="#si"/></svg>ผู้ขาย
 </div>
 </div>
-
-<button onclick="showPage('create')">
-เริ่มสร้างดีล
-</button>
+<button onclick="show('create')">เริ่มสร้างดีล</button>
 </section>
 
-<section id="create" class="panel" hidden>
-
-<div class="role-heading buyer">
-<svg><use href="#buyerIcon"/></svg>
-<div>
-<strong>ฝั่งผู้ซื้อ</strong><br>
-สร้างดีลใหม่
-</div>
-</div>
+<section id="create" hidden>
+<h3 class="buyer">
+<svg><use href="#bi"/></svg>
+ฝั่งผู้ซื้อ — สร้างดีลใหม่
+</h3>
 
 <form id="dealForm">
 
@@ -199,34 +85,30 @@ stroke-linejoin="round">
 </select>
 
 <label for="code">รหัสสินค้า</label>
-<input id="code" placeholder="เช่น A1" required>
+<input id="code" required placeholder="เช่น A1">
 
 <label for="item">ชื่อสินค้า</label>
 <input id="item" required>
 
 <label for="price">ราคาสินค้า (บาท)</label>
-<input id="price" type="number"
-min="1" step="0.01" required>
+<input id="price" type="number" min="1" step="0.01" required>
 
 <label for="shipping">ค่าจัดส่ง (บาท)</label>
-<input id="shipping" type="number"
-min="0" step="0.01" value="0" required>
+<input id="shipping" type="number" min="0" step="0.01" value="0" required>
 
 <label for="link">ลิงก์สินค้า (ถ้ามี)</label>
-<input id="link" type="url" placeholder="https://">
+<input id="link" type="url">
 
 <label for="photos">รูปสินค้า อย่างน้อย 5 รูป</label>
-<input id="photos" type="file"
-accept="image/*" multiple required>
+<input id="photos" type="file" accept="image/*" multiple required>
 
 <label for="detail">รายละเอียดเพิ่มเติม</label>
-<textarea id="detail" rows="3"
-placeholder="ตำหนิ สภาพสินค้า อุปกรณ์ หรือข้อตกลงเพิ่มเติม"></textarea>
+<textarea id="detail" placeholder="ตำหนิ สภาพสินค้า อุปกรณ์ หรือข้อตกลงเพิ่มเติม"></textarea>
 
-<div class="role-heading seller">
-<svg><use href="#sellerIcon"/></svg>
-<strong>ข้อมูลผู้ขาย</strong>
-</div>
+<h3 class="seller">
+<svg><use href="#si"/></svg>
+ข้อมูลผู้ขาย
+</h3>
 
 <label for="seller">ชื่อผู้ขาย</label>
 <input id="seller" required>
@@ -234,10 +116,31 @@ placeholder="ตำหนิ สภาพสินค้า อุปกรณ�
 <label for="sellerPhone">เบอร์โทรผู้ขาย</label>
 <input id="sellerPhone" type="tel" required>
 
-<div class="role-heading buyer">
-<svg><use href="#buyerIcon"/></svg>
-<strong>ข้อมูลผู้ซื้อ</strong>
+<label for="sellerBank">ธนาคารของผู้ขาย</label>
+<select id="sellerBank" required>
+<option value="">เลือกธนาคาร</option>
+</select>
+
+<div id="otherBankBox" hidden>
+<label for="otherBank">ระบุชื่อธนาคาร</label>
+<input id="otherBank">
 </div>
+
+<label for="sellerAccount">เลขที่บัญชีผู้ขาย</label>
+<input id="sellerAccount" inputmode="numeric" pattern="[0-9]{6,20}" maxlength="20" required>
+
+<label for="sellerAccountName">ชื่อเจ้าของบัญชี</label>
+<input id="sellerAccountName" required>
+
+<p><small>
+ผู้ขายต้องยืนยันบัญชีรับเงินอีกครั้ง
+(ยังไม่เปิดใช้งานจริง)
+</small></p>
+
+<h3 class="buyer">
+<svg><use href="#bi"/></svg>
+ข้อมูลผู้ซื้อ
+</h3>
 
 <label for="buyer">ชื่อผู้ซื้อ</label>
 <input id="buyer" required>
@@ -248,380 +151,323 @@ placeholder="ตำหนิ สภาพสินค้า อุปกรณ�
 <h3>ที่อยู่จัดส่งสินค้า</h3>
 
 <label for="postal">รหัสไปรษณีย์</label>
-<input id="postal" type="text"
-inputmode="numeric" maxlength="5"
-pattern="[0-9]{5}"
-placeholder="กรอกรหัสไปรษณีย์ 5 หลัก"
-required disabled>
+<input id="postal" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required disabled>
 
-<div id="postalStatus" role="status">
-กำลังโหลดข้อมูลที่อยู่ทั่วประเทศ...
-</div>
+<p id="postalStatus" role="status">
+กำลังโหลดข้อมูลที่อยู่...
+</p>
 
-<button id="retry" type="button"
-class="secondary" onclick="loadAddresses()" hidden>
-โหลดข้อมูลที่อยู่อีกครั้ง
+<button id="retry" type="button" onclick="loadAddresses()" hidden>
+โหลดอีกครั้ง
 </button>
 
 <label for="province">จังหวัด</label>
-<select id="province" required disabled>
-<option value="">กรอกรหัสไปรษณีย์ก่อน</option>
-</select>
+<select id="province" required disabled></select>
 
 <label for="district">อำเภอ / เขต</label>
-<select id="district" required disabled>
-<option value="">เลือกจังหวัดก่อน</option>
-</select>
+<select id="district" required disabled></select>
 
 <label for="subdistrict">ตำบล / แขวง</label>
-<select id="subdistrict" required disabled>
-<option value="">เลือกอำเภอก่อน</option>
-</select>
+<select id="subdistrict" required disabled></select>
 
 <label for="address">บ้านเลขที่ หมู่ ซอย ถนน</label>
-<textarea id="address" rows="3"
-placeholder="รายละเอียดที่อยู่เพิ่มเติม"
-required></textarea>
+<textarea id="address" required></textarea>
 
-<p><small>
-กรุณาใช้ข้อมูลสมมติในการทดสอบ
-</small></p>
-
-<button id="reviewButton" type="submit" disabled>
+<button id="reviewButton" disabled>
 ตรวจสอบรายการ
 </button>
 
-<button type="button" class="secondary"
-onclick="showPage('home')">ย้อนกลับ</button>
+<button type="button" class="secondary" onclick="show('home')">
+ย้อนกลับ
+</button>
 
 </form>
 </section>
 
-<section id="review" class="panel" hidden>
-
-<div class="role-heading buyer">
-<svg><use href="#buyerIcon"/></svg>
-<strong>ผู้ซื้อตรวจสอบรายการ</strong>
-</div>
-
+<section id="review" hidden>
+<h3 class="buyer">
+<svg><use href="#bi"/></svg>
+ผู้ซื้อตรวจสอบรายการ
+</h3>
 <div id="summary"></div>
-
-<button onclick="showPage('success')">
+<button onclick="show('success')">
 ยืนยันสร้างดีลทดลอง
 </button>
-<button class="secondary"
-onclick="showPage('create')">
+<button class="secondary" onclick="show('create')">
 แก้ไขข้อมูล
 </button>
 </section>
 
-<section id="success" class="panel center" hidden>
-
-<div class="role-heading buyer">
-<svg><use href="#buyerIcon"/></svg>
-<strong>ฝั่งผู้ซื้อ</strong>
-</div>
-
+<section id="success" hidden>
 <h2>สร้างดีลทดลองสำเร็จ</h2>
 <p>รหัสรายการ</p>
 <h2 id="dealId"></h2>
 <p>ยังไม่มีการรับเงินหรือส่งข้อมูลให้ผู้ขาย</p>
-
 <button onclick="newDeal()">สร้างดีลใหม่</button>
-<button class="secondary"
-onclick="showPage('home')">
+<button class="secondary" onclick="show('home')">
 กลับหน้าแรก
 </button>
 </section>
 
 <footer>
 ข้อมูลพื้นที่:
-<a href="https://github.com/GeoThai/data"
-target="_blank" rel="noopener">GeoThai</a>
-<br>
-CC BY 4.0 © 2026 Pongsakorn Thipayanate
-<br>
-<a href="https://creativecommons.org/licenses/by/4.0/"
-target="_blank" rel="noopener">เงื่อนไขการใช้ข้อมูล</a>
+<a href="https://github.com/GeoThai/data">GeoThai</a>
+—
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+© 2026 Pongsakorn Thipayanate
 </footer>
-
 </main>
 
 <script>
+const el=id=>document.getElementById(id);
+const v=id=>el(id).value;
+const postal=el('postal');
+const province=el('province');
+const district=el('district');
+const subdistrict=el('subdistrict');
 
-const el = id => document.getElementById(id);
-const postal = el('postal');
-const province = el('province');
-const district = el('district');
-const subdistrict = el('subdistrict');
-const postalStatus = el('postalStatus');
+let index=new Map();
+let areas=[];
+let loaded=false;
 
-const base =
-'https://cdn.jsdelivr.net/gh/GeoThai/data@v2026.10.23/json/';
+const banks=[
+'กสิกรไทย',
+'ไทยพาณิชย์',
+'กรุงเทพ',
+'กรุงไทย',
+'กรุงศรีอยุธยา',
+'ทหารไทยธนชาต (ttb)',
+'ออมสิน',
+'ธ.ก.ส.',
+'เกียรตินาคินภัทร',
+'ซีไอเอ็มบี ไทย',
+'ยูโอบี',
+'แลนด์ แอนด์ เฮ้าส์',
+'ทิสโก้',
+'ไทยเครดิต',
+'อาคารสงเคราะห์',
+'ไอซีบีซี (ไทย)',
+'อิสลามแห่งประเทศไทย',
+'ธนาคารอื่น ๆ'
+];
 
-let postalIndex = new Map();
-let areas = [];
-let loaded = false;
-
-async function getJSON(file) {
-  const response = await fetch(base + file);
-  if (!response.ok) {
-    throw new Error('โหลดข้อมูลไม่สำเร็จ');
-  }
-  return response.json();
+for(const b of banks){
+el('sellerBank').add(new Option(b,b));
 }
 
-async function loadAddresses() {
-  loaded = false;
-  postal.disabled = true;
-  el('reviewButton').disabled = true;
-  el('retry').hidden = true;
-  postalStatus.textContent =
-    'กำลังโหลดข้อมูลที่อยู่ทั่วประเทศ...';
-
-  try {
-    const [provinces, districts, subdistricts] =
-      await Promise.all([
-        getJSON('provinces.json'),
-        getJSON('districts.json'),
-        getJSON('subdistricts.json')
-      ]);
-
-    const pMap = new Map(
-      provinces.map(p => [String(p.code), p])
-    );
-
-    const dMap = new Map(
-      districts.map(d => [String(d.code), d])
-    );
-
-    const index = new Map();
-
-    for (const s of subdistricts) {
-      const p = pMap.get(String(s.province_code));
-      const d = dMap.get(String(s.district_code));
-
-      if (!p || !d) continue;
-
-      for (const zip of s.postal_codes || []) {
-        const key = String(zip);
-
-        if (!index.has(key)) index.set(key, []);
-
-        index.get(key).push({
-          pCode: String(p.code),
-          pName: p.name_th,
-          dCode: String(d.code),
-          dName: d.name_th,
-          sCode: String(s.code),
-          sName: s.name_th
-        });
-      }
-    }
-
-    if (provinces.length !== 77 ||
-        districts.length !== 928 ||
-        subdistricts.length !== 7436 ||
-        index.size !== 976) {
-      throw new Error('จำนวนข้อมูลไม่ตรงกับรุ่นที่กำหนด');
-    }
-
-    postalIndex = index;
-    loaded = true;
-    postal.disabled = false;
-    updatePostal();
-
-  } catch (error) {
-    postalStatus.textContent =
-      'โหลดข้อมูลที่อยู่ไม่สำเร็จ กรุณาลองอีกครั้ง';
-    el('retry').hidden = false;
-  }
+function updateBank(){
+const other=v('sellerBank')==='ธนาคารอื่น ๆ';
+el('otherBankBox').hidden=!other;
+el('otherBank').required=other;
+if(!other)el('otherBank').value='';
 }
 
-function setOptions(element, rows,
-codeKey, nameKey, placeholder) {
+el('sellerBank').onchange=updateBank;
 
-  element.replaceChildren();
-  element.add(new Option(placeholder, ''));
+el('sellerAccount').oninput=()=>{
+el('sellerAccount').value=
+v('sellerAccount').replace(/\D/g,'');
+};
 
-  const unique = new Map();
+async function loadAddresses(){
+loaded=false;
+postal.disabled=true;
+el('reviewButton').disabled=true;
+el('retry').hidden=true;
+el('postalStatus').textContent='กำลังโหลดข้อมูลที่อยู่...';
 
-  rows.forEach(row => {
-    unique.set(row[codeKey], row[nameKey]);
-  });
+try{
+const base='https://cdn.jsdelivr.net/gh/GeoThai/data@v2026.10.23/json/';
 
-  const sorted = [...unique.entries()].sort(
-    (a, b) => a[1].localeCompare(b[1], 'th')
-  );
+const [ps,ds,ss]=await Promise.all(
+['provinces.json','districts.json','subdistricts.json']
+.map(async f=>{
+const r=await fetch(base+f);
+if(!r.ok)throw Error('fetch');
+return r.json();
+})
+);
 
-  sorted.forEach(([code, name]) => {
-    element.add(new Option(name, code));
-  });
+const pm=new Map(ps.map(p=>[String(p.code),p]));
+const dm=new Map(ds.map(d=>[String(d.code),d]));
+const next=new Map();
 
-  element.disabled = sorted.length === 0;
+for(const s of ss){
+const p=pm.get(String(s.province_code));
+const d=dm.get(String(s.district_code));
+if(!p||!d)continue;
 
-  if (sorted.length === 1) {
-    element.selectedIndex = 1;
-  }
-}
+for(const z of s.postal_codes||[]){
+const k=String(z);
+if(!next.has(k))next.set(k,[]);
 
-function updateButton() {
-  el('reviewButton').disabled =
-    !loaded ||
-    !postalIndex.has(postal.value) ||
-    !province.value ||
-    !district.value ||
-    !subdistrict.value;
-}
-
-function updateSubdistrict() {
-  const matches = areas.filter(row =>
-    row.pCode === province.value &&
-    row.dCode === district.value
-  );
-
-  setOptions(
-    subdistrict, matches,
-    'sCode', 'sName',
-    'เลือกตำบล / แขวง'
-  );
-
-  updateButton();
-}
-
-function updateDistrict() {
-  const matches = areas.filter(row =>
-    row.pCode === province.value
-  );
-
-  setOptions(
-    district, matches,
-    'dCode', 'dName',
-    'เลือกอำเภอ / เขต'
-  );
-
-  updateSubdistrict();
-}
-
-function updatePostal() {
-  postal.value = postal.value
-    .replace(/[^0-9]/g, '').slice(0, 5);
-
-  areas = postalIndex.get(postal.value) || [];
-
-  setOptions(
-    province, areas,
-    'pCode', 'pName',
-    'เลือกจังหวัด'
-  );
-
-  updateDistrict();
-
-  if (postal.value.length < 5) {
-    postalStatus.textContent =
-      'กรอกรหัสไปรษณีย์ 5 หลัก';
-  } else if (areas.length === 0) {
-    postalStatus.textContent =
-      'ไม่พบรหัสไปรษณีย์ กรุณาตรวจสอบอีกครั้ง';
-  } else {
-    postalStatus.textContent =
-      'พบข้อมูลพื้นที่ กรุณาเลือกที่อยู่ให้ถูกต้อง';
-  }
-
-  updateButton();
-}
-
-postal.addEventListener('input', updatePostal);
-province.addEventListener('change', updateDistrict);
-district.addEventListener('change', updateSubdistrict);
-subdistrict.addEventListener('change', updateButton);
-
-function showPage(page) {
-  ['home','create','review','success'].forEach(id => {
-    el(id).hidden = id !== page;
-  });
-  window.scrollTo(0,0);
-}
-
-function value(id) {
-  return el(id).value;
-}
-
-function selectedName(id) {
-  const select = el(id);
-  return select.options[select.selectedIndex]?.text || '';
-}
-
-function money(amount) {
-  return amount.toLocaleString('th-TH', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  }) + ' บาท';
-}
-
-el('dealForm').addEventListener('submit', event => {
-  event.preventDefault();
-
-  const photos = el('photos').files;
-
-  if (photos.length < 5) {
-    alert('กรุณาเลือกรูปสินค้าอย่างน้อย 5 รูป');
-    return;
-  }
-
-  const validAddress = loaded && areas.some(row =>
-    row.pCode === province.value &&
-    row.dCode === district.value &&
-    row.sCode === subdistrict.value
-  );
-
-  if (!validAddress) {
-    alert('กรุณาตรวจสอบข้อมูลที่อยู่');
-    return;
-  }
-
-  const price = Number(value('price'));
-  const shipping = Number(value('shipping'));
-
-  const fullAddress = [
-    value('address'),
-    selectedName('subdistrict'),
-    selectedName('district'),
-    selectedName('province'),
-    value('postal')
-  ].join(' ');
-
-  el('summary').textContent =
-    'ประเภท: ' + value('type') + '\n' +
-    'รหัสสินค้า: ' + value('code') + '\n' +
-    'สินค้า: ' + value('item') + '\n' +
-    'ราคา: ' + money(price) + '\n' +
-    'ค่าจัดส่ง: ' + money(shipping) + '\n' +
-    'ยอดรวม: ' + money(price + shipping) + '\n' +
-    'รูปสินค้า: ' + photos.length + ' รูป\n' +
-    'ลิงก์: ' + (value('link') || '-') + '\n' +
-    'รายละเอียด: ' + (value('detail') || '-') +
-    '\n\n' +
-    'ผู้ขาย: ' + value('seller') + '\n' +
-    'โทร: ' + value('sellerPhone') + '\n\n' +
-    'ผู้ซื้อ: ' + value('buyer') + '\n' +
-    'โทร: ' + value('buyerPhone') + '\n' +
-    'ที่อยู่: ' + fullAddress;
-
-  el('dealId').textContent =
-    'DS-' + Date.now().toString().slice(-10);
-
-  showPage('review');
+next.get(k).push({
+pCode:String(p.code),
+pName:p.name_th,
+dCode:String(d.code),
+dName:d.name_th,
+sCode:String(s.code),
+sName:s.name_th
 });
+}
+}
 
-function newDeal() {
-  el('dealForm').reset();
-  updatePostal();
-  showPage('create');
+if(ps.length!==77||
+ds.length!==928||
+ss.length!==7436||
+next.size!==976){
+throw Error('count');
+}
+
+index=next;
+loaded=true;
+postal.disabled=false;
+updatePostal();
+
+}catch(e){
+el('postalStatus').textContent=
+'โหลดข้อมูลที่อยู่ไม่สำเร็จ กรุณาลองอีกครั้ง';
+el('retry').hidden=false;
+}
+}
+
+function options(e,rows,k,n,h){
+e.replaceChildren(new Option(h,''));
+const m=new Map(rows.map(r=>[r[k],r[n]]));
+
+for(const [c,t] of [...m].sort(
+(a,b)=>a[1].localeCompare(b[1],'th')
+)){
+e.add(new Option(t,c));
+}
+
+e.disabled=!m.size;
+if(m.size===1)e.selectedIndex=1;
+}
+
+function updateButton(){
+el('reviewButton').disabled=
+!loaded||!areas.some(r=>
+r.pCode===province.value&&
+r.dCode===district.value&&
+r.sCode===subdistrict.value
+);
+}
+
+function updateSub(){
+options(
+subdistrict,
+areas.filter(r=>
+r.pCode===province.value&&
+r.dCode===district.value),
+'sCode','sName','เลือกตำบล / แขวง'
+);
+updateButton();
+}
+
+function updateDistrict(){
+options(
+district,
+areas.filter(r=>r.pCode===province.value),
+'dCode','dName','เลือกอำเภอ / เขต'
+);
+updateSub();
+}
+
+function updatePostal(){
+postal.value=postal.value.replace(/\D/g,'').slice(0,5);
+areas=index.get(postal.value)||[];
+
+options(
+province,areas,
+'pCode','pName','เลือกจังหวัด'
+);
+
+updateDistrict();
+
+el('postalStatus').textContent=
+postal.value.length<5?
+'กรอกรหัสไปรษณีย์ 5 หลัก':
+areas.length?
+'พบข้อมูลพื้นที่ กรุณาเลือกที่อยู่':
+'ไม่พบรหัสไปรษณีย์';
+
+updateButton();
+}
+
+postal.oninput=updatePostal;
+province.onchange=updateDistrict;
+district.onchange=updateSub;
+subdistrict.onchange=updateButton;
+
+function show(p){
+for(const id of ['home','create','review','success']){
+el(id).hidden=id!==p;
+}
+window.scrollTo(0,0);
+}
+
+const nameOf=id=>
+el(id).selectedOptions[0]?.text||'';
+
+const money=n=>Number(n).toLocaleString('th-TH',{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+})+' บาท';
+
+el('dealForm').onsubmit=e=>{
+e.preventDefault();
+
+if(el('photos').files.length<5){
+alert('กรุณาเลือกรูปสินค้าอย่างน้อย 5 รูป');
+return;
+}
+
+if(!loaded||!areas.some(r=>
+r.pCode===province.value&&
+r.dCode===district.value&&
+r.sCode===subdistrict.value
+)){
+alert('กรุณาตรวจสอบที่อยู่');
+return;
+}
+
+el('summary').textContent=[
+`ประเภท: ${v('type')}`,
+`รหัสสินค้า: ${v('code')}`,
+`สินค้า: ${v('item')}`,
+`ราคา: ${money(v('price'))}`,
+`ค่าจัดส่ง: ${money(v('shipping'))}`,
+`ยอดรวม: ${money(+v('price') + +v('shipping'))}`,
+`รูปสินค้า: ${el('photos').files.length} รูป`,
+`ลิงก์: ${v('link')||'-'}`,
+`รายละเอียด: ${v('detail')||'-'}`,
+'',
+`ผู้ขาย: ${v('seller')}`,
+`โทร: ${v('sellerPhone')}`,
+`ธนาคาร: ${v('sellerBank')==='ธนาคารอื่น ๆ'?v('otherBank'):v('sellerBank')}`,
+`เลขที่บัญชี: ${v('sellerAccount')}`,
+`ชื่อเจ้าของบัญชี: ${v('sellerAccountName')}`,
+'',
+`ผู้ซื้อ: ${v('buyer')}`,
+`โทร: ${v('buyerPhone')}`,
+`ที่อยู่: ${v('address')} ${nameOf('subdistrict')} ${nameOf('district')} ${nameOf('province')} ${v('postal')}`
+].join('\n');
+
+el('dealId').textContent=
+'DS-'+Date.now().toString().slice(-10);
+
+show('review');
+};
+
+function newDeal(){
+el('dealForm').reset();
+updateBank();
+updatePostal();
+show('create');
 }
 
 loadAddresses();
-
 </script>
 </body>
 </html>
