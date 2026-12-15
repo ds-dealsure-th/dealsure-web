@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {analyzeHealth} from '../lib/ai-monitor.mjs';
+import {reviewChange} from '../lib/ai-reviewer.mjs';
+import {messages,translate} from '../lib/i18n.mjs';
+const noNetwork=()=>{throw new Error('Unexpected network request')};
+test('AI monitor disabled by default',async()=>assert.deepEqual(await analyzeHealth({}, {fetchImpl:noNetwork}),{status:'disabled'}));
+test('Claude reviewer disabled by default',async()=>assert.deepEqual(await reviewChange({}, {fetchImpl:noNetwork}),{status:'disabled'}));
+test('AI monitor requires configuration',async()=>assert.rejects(analyzeHealth({}, {enabled:true,fetchImpl:noNetwork}),/Missing/));
+test('reviewer rejects invalid commit',async()=>assert.rejects(reviewChange({diff:'x',commit:'bad',tests:''},{enabled:true,apiKey:'fake',model:'fake',fetchImpl:noNetwork}),/Invalid/));
+test('both languages cover the same keys',()=>assert.deepEqual(Object.keys(messages.th).sort(),Object.keys(messages.en).sort()));
+test('English and Thai fallback',()=>{assert.equal(translate('buyer','en'),'Buyer');assert.equal(translate('buyer','unknown'),'ผู้ซื้อ');});
