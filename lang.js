@@ -1,5 +1,22 @@
 (()=>{
 const dictionary={
+"ก่อนโอนให้คนแปลกหน้า ให้คิดถึงเรา":"Think of DealSure before paying a stranger.",
+"ติดตามดีลของฉัน":"Track my deal",
+"ซื้อขายง่าย ๆ ใน 6 ขั้นตอน":"Trade in 6 easy steps",
+"ระบุสินค้าและราคา":"Add item details and price",
+"ชำระเงินและแชร์":"Pay and share",
+"ส่งลิงก์ให้คู่ดีล":"Share the deal link",
+"พักเงิน":"Hold payment",
+"ยืนยันยอดก่อนส่ง":"Verify payment before shipping",
+"แจ้งเลขพัสดุ":"Add tracking number",
+"ตรวจรับสินค้า":"Inspect the item",
+"ตรวจสอบความถูกต้อง":"Check the item",
+"จ่ายเงิน":"Release payment",
+"ผู้ขายรับเงิน จบดีล":"Seller receives payment",
+"ดูวิธีใช้งานแบบละเอียด":"View the detailed guide",
+"พอใจสินค้า จ่ายเงินได้ทันที":"Happy with the item? Release payment now.",
+"หรือพักเงินเพื่อตรวจสอบสูงสุด 7 วัน":"Or hold payment for up to 7 days to inspect.",
+
   "DS DealSure ดีลชัวร์": "DS DealSure",
   "DS ดีลชัวร์": "DS DealSure",
   "กลับหน้าแรก": "Back to home",
